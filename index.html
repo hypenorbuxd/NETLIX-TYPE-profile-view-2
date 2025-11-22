@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who is Watching?</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Whos profile do u want to view?</h1>
+  <div class="profiles" id="profiles"></div>
+
+  <script>
+    // Users
+    const users = [
+      { name: "NORBU SHERPA", age: 18, email: "norbusherpa190@gmail.com",
+       description: "Loves to codes and create projects and dreams to be  a  something in It field  follow me on INSTAGRAM __norbu64 contact and github hypenorbuxd i like pc games alot ", img: "https://imgs.search.brave.com/M5n6Y2JPpymZ0K5_mtOuUT-uZGSoLZn24hP6R1C4oRg/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9waWNz/LmNyYWl5b24uY29t/LzIwMjQtMDktMTIv/R3NBQi1KVzRTc3lt/VDd0UHpNQXVDUS53/ZWJw" },
+      { name: "SUSHAN", age: 30, email: "SUSHANgmail.com", description: "Thriller fan of movies and likes to code as well ", img: "https://imgs.search.brave.com/fbUtGPJPeGHBDRGx1rsU8FwBre52szbUegCAgz5JxsY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMucHJvbXB0YmFz/ZS5jb20vREFMTEVf/SU1BR0VTLzNYMVNY/YWY3cmlWelo0Zm1l/RDcwZGx3YlF2RDMv/cmVzaXplZC8xNzA3/NDIzMTMxOTE3dl84/MDB4ODAwLndlYnA_/YWx0PW1lZGlhJnRv/a2VuPTBkNjFiODM5/LWRkNTEtNDYwNy1h/ZTAyLTkwZjJhMjg3/YmJhNw" },
+      { name: "PRANIL", age: 22, email: "GAUTAMPRANIL@gmail,com", description: "Enjoys cooking and is currently pursuing career in BHM AND hopes to a professional chief.", img: "https://imgs.search.brave.com/mMzMIsKAJERSZkzKuizvZeATb73nGusikDJXo1zizQc/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy90/aHVtYi85Lzk2L0dv/cmRvbl9SYW1zYXlf/JTI4Y3JvcHBlZCUy/OS5qcGcvNTEycHgt/R29yZG9uX1JhbXNh/eV8lMjhjcm9wcGVk/JTI5LmpwZw" },
+    ];
+
+    const profilesDiv = document.getElementById("profiles");
+
+    users.forEach((user, index) => {
+      const card = document.createElement("div");
+      card.className = "profile-card";
+      card.innerHTML = `<img src="${user.img}" alt="${user.name}"><h3>${user.name}</h3>`;
+      
+      // On click, open bio.html and pass user info via URL query parameters
+      card.addEventListener("click", () => {
+        const params = new URLSearchParams(user).toString();
+        window.location.href = `bio.html?${params}`;
+      });
+
+      profilesDiv.appendChild(card);
+    });
+  </script>
+</body>
+</html>

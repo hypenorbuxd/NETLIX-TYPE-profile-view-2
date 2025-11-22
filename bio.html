@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="bio-screen">
+    <h1 id="bioName"></h1>
+    <img id="bioImg" alt="Profile">
+    <p id="bioAge"></p>
+    <p id="bioEmail"></p>
+    <p id="bioDescription"></p>
+    <button onclick="window.history.back()">Back</button>
+  </div>
+
+  <script>
+    // Read query parameters from URL
+    const params = new URLSearchParams(window.location.search);
+
+    document.getElementById("bioName").textContent = params.get("name");
+    document.getElementById("bioImg").src = params.get("img");
+    document.getElementById("bioAge").textContent = "Age: " + params.get("age");
+    document.getElementById("bioEmail").textContent = "Email: " + params.get("email");
+    document.getElementById("bioDescription").textContent = params.get("description");
+  </script>
+
+</body>
+</html>
